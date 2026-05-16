@@ -1,85 +1,486 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Gilroy';
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
 }
-
 html,
 body {
-    height: 100%;
-    width: 100%;
+  width: 100%;
+  height: 100%;
+  font-size: 62.5%;
 }
 
 main {
-    width: 100%;
-    min-height: 100vh;
-    background-color: rgb(1, 30, 31);
-
-    display: grid;
-
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-
-    grid-template-areas:
-        "lefttop topcenter toprightcneter toprightcneter"
-        "leftcenter centercenter centercenter rightcenter"
-        "leftbottom leftbottom bottomcenter rightbottom";
-
-    gap: 10px;
-    padding: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 29% 17% 9% 17% 23.5%;
+  grid-template-areas:
+    "athlete app font address"
+    "athlete logo logo address"
+    "luxury logo logo address"
+    "luxury logo logo signup"
+    "hair-girl hair-girl fitgirl signup";
+  background-color: black;
 }
 
-.lefttop {
-    background-color: rgb(162, 212, 255);
-    grid-area: lefttop;
-    border-radius: 25px;
+.item {
+  border-radius: 15px;
+}
+.athlete {
+  grid-area: athlete;
+  background-image: url(./assets/athlete2.png);
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  background-color: #b89ca2;
+}
+.athlete-content {
+  padding: 1.2rem 1.5rem;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+}
+.athlete-content img {
+  width: 4rem;
+  border-radius: 50%;
+  filter: drop-shadow(0px 0px 2px rgba(255, 255, 255, 0.7));
+}
+.athlete-content .features {
+  display: flex;
+  align-items: center;
+width: 100%;
+  justify-content: center;
+  gap:1rem
+}
+.features .feature {
+  width: fit-content;
+  padding: 1rem 1.4rem;
+  border-radius: 1.2rem;
+  background-color: #161415;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.feature .icon-container {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fedf09;
+}
+.feature .icon-container i {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.feature .text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: white;
+}
+.text .big {
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.text .small {
+  font-size: 1rem;
+  color: whitesmoke;
+  text-transform: uppercase;
+}
+.app {
+  background-color: #fde338;
+  padding:0.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap:0.8rem;
+  align-items: flex-start;
+  grid-area: app;
+}
+.app .wave{
+  width:8rem;
+  height: 4.5rem;
+}
+.app .heading h2{
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.app .btns{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:1rem;
+}
+.app .btns img{
+  width:50%;
+}
+.font {
+  background-color: #fefefe;
+  padding: 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap:1.6rem;
+}
+.font .heading-font p , .font .body-font p{
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+.font .body-font{
+  margin:1rem 0rem;
+}
+.font .heading-font h2,.font .body-font h2 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.font .body-font h2{
+  font-weight: 700;
+}
+.font .color-wrapper{
+  width: 100%;
+  margin: auto;
+}
+.font .colors{
+  border:1px solid black;
+  width: 100%;
+  height:1.2rem;
+  border-radius: 2rem;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+}
+.color{
+  height: 100%;
+  border-radius: 2rem;
+  position: relative;
+}
+.colors .pink{
+    width:23%;
+  background-color: hotpink;
+  z-index:1
+}
+.colors .yellow{
+    width:23%;
+  background-color: yellow;
+  z-index:2;
+  margin-left:-1rem;
+}
+.colors .white{
+    width:23%;
+    background-color:#e9e7e7;
+  z-index:3;
+  margin-left:-1rem;
+}
+.colors .black{
+  width:40%;
+  flex-grow: 1;
+  background-color: #000;
+  z-index:4;
+  margin-left:-1rem;
 }
 
-.leftcenter {
-    background-color: rgb(252, 218, 173);
-    grid-area: leftcenter;
-    border-radius: 25px;
+.address {
+  grid-area: address;
+  width: 100%;
+  background-color: #fefefe;
+  padding:2rem 1.4rem 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.address .top{
+ display: flex;
+ gap:1rem;
+}
+.address .top .top-left{
+  display: flex;
+  gap:1px;
+}
+.top-left .black{
+    width:1.2rem;
+  height:1.6rem;
+  background-color: black;
+}
+.top-left .yellow{
+    width:1.2rem;
+  height:1.6rem;
+  background-color: rgb(224, 224, 6);
+}
+.top-right{
+  flex:1;
+}
+.top-right p{
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.address .center{
+  width:100%;
+  margin: auto;
+  text-align:center;
+}
+.address .center h1{
+  font-size:3.4rem;
+  text-transform: uppercase;
+}
+.address .bottom{
+  width: 100%;
+  background-color: #f4bcaf;
+  border-radius: 2rem;
+  padding:1.6rem;
+  padding-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap:4rem;
+}
+.bottom .location{
+  display: flex;
+  align-items: center;
+  gap:0.8rem;
+}
+.bottom .location img{
+  width:5rem;
+  height: 4rem;
+  object-fit: cover;
+}
+.bottom .location h3{
+  font-size:1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.bottom p{
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.logo {
+  background-color: #fef7e4;
+  grid-area: logo;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:1rem;
+}
+.logo img{
+   height: 10rem;
+}
+.logo h1{
+  font-size: 4.5vw;
+  text-transform: capitalize;
+}
+.signup {
+  background-color: #ecb1a3;
+  grid-area: signup;
+  padding: 1rem 1.2rem 0rem;
+  overflow: hidden;
+}
+.signup .top{
+  width:100%;
+}
+.signup .top .line{
+  width:100%;
+  height: 2px;
+  background-color: rgb(112, 111, 111);
+  border-radius: 10px;
+  position:relative;
+}
+.signup .top .line::before{
+  content: "";
+  width: 30%;
+  height: 100%;
+   border-radius: 10px;
+  background-color: black;
+  position: absolute;
+  top:0;
+  left:0;
+}
+.signup .top .time{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.signup .top .time .branding{
+  margin-top:1rem;
+   display: flex;
+   align-items: center;
+   gap:1rem;
+}
+.top .time .branding img{
+ width:3rem;
+}
+.top .time .branding span{
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.top .time > span {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.signup .bottom{
+  position: relative;
+  padding-top:1rem;
+  flex:1;
+}
+.signup .bottom img{
+  width:100%;
+  position: absolute;
+  top:20rem;
+  height:10rem;
+  object-fit: contain;
+  transform: scale(5.4);
+}
+.signup .btn{
+  position: absolute;
+  z-index: 10;
+  background-color: #fbd803;
+  padding:10px 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 20px;
+  left:2rem;
+  top:12rem;
+}
+.fitgirl {
+  background-color: #c6b7b2;
+  grid-area: fitgirl;
+  position: relative;
+  overflow: visible;
+}
+.fitgirl img{
+  position: absolute;
+  height: 15.2rem;
+  width: 20rem;
+  z-index: 10;
+  top:-6%;
+  object-fit: cover;
+  left:50%;
+  transform: translateX(-50%);
+}
+.hair-girl {
+  background-color: #ecb1a3;
+  grid-area: hair-girl;
+  padding: 8px 12px;
+  display: flex;
+  gap:2rem;
+}
+.hair-girl .image-container{
+  width:45%;
+  border-radius: 20px;
+  background-color: black;
+  overflow: hidden;
+}
+.hair-girl .image-container .image-wrapper{
+  width: 90%;
+  height: 100%;
+  background-color: #fbd803;
+  position: relative;
+}
+.hair-girl .image-container .image-wrapper img{
+  width:90%;
+  height: 100%;
+  position: absolute;
+  top:0;
+  left:-20%;
+  object-fit: cover;
+}
+.hair-girl .content{
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hair-girl .content h2{
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.6rem;
+  text-transform: uppercase;
+}
+.hair-girl .content .bottom{
+  width:100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hair-girl .content .bottom .left{
+  display: flex;
+  flex-direction: column;
+  gap:0.1rem;
+}
+.hair-girl .content .bottom .left h3{
+  font-size: 3rem;
+}
+.hair-girl .content .bottom .left span{
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.hair-girl .content .bottom .right{
+  display: flex;
+  align-items: center;
+}
+.hair-girl .content .bottom .right img{
+  width:4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border:1px solid black;
+}
+.hair-girl .content .bottom .right img:not(:first-child){
+  margin-left:-1rem;
+}
+.luxury {
+  background-color: whitesmoke;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-area: luxury;
+}
+.luxury h2{
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  line-height:1.8rem;
+}
+.luxury .bottom{
+  display: flex;
+  align-items: center;
+  gap:1rem;
+}
+.luxury .bottom img{
+  height:5rem;
+}
+.luxury .bottom h3{
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
-.leftbottom {
-    background-color: aqua;
-    grid-area: leftbottom;
-    border-radius: 25px;
-}
 
-.topcenter {
-    background-color: rgb(73, 219, 170);
-    grid-area: topcenter;
-    border-radius: 25px;
-}
-
-.centercenter {
-    background-color: rgb(54, 86, 86);
-    grid-area: centercenter;
-    border-radius: 25px;
-}
-
-.bottomcenter {
-    background-color: rgb(163, 163, 68);
-    grid-area: bottomcenter;
-    border-radius: 25px;
-}
-
-.toprightcneter {
-    background-color: rgb(236, 130, 0);
-    grid-area: toprightcneter;
-    border-radius: 25px;
-}
-
-.rightcenter {
-    background-color: rgb(100, 78, 46);
-    grid-area: rightcenter;
-    border-radius: 25px;
-}
-
-.rightbottom {
-    background-color: rgb(129, 12, 239);
-    grid-area: rightbottom;
-    border-radius: 25px;
-}
